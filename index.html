@@ -36,8 +36,9 @@ h1{margin:0;font-weight:800;letter-spacing:-.4px;line-height:1.2;font-size:clamp
 .hl{background:var(--vd-destaque);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* Casca de app: cabeçalho fixo, conteúdo rolável, barra de ação fixa (nunca sobreposta) */
 .screen{display:flex;flex-direction:column;height:100%;position:relative}
-.body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:calc(12px + var(--safe-t)) var(--pad) 24px}
-.body>.top:first-child{position:sticky;top:0;z-index:6;background:#fff;margin:calc(-12px - var(--safe-t)) calc(-1*var(--pad)) 0;padding:calc(12px + var(--safe-t)) var(--pad) 6px;transition:box-shadow .2s}
+.body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:0 var(--pad) 28px}
+.body>.top:first-child{position:sticky;top:0;z-index:6;background:#fff;margin:0 calc(-1*var(--pad));padding:calc(10px + var(--safe-t)) var(--pad) 10px;transition:box-shadow .2s}
+.body>:first-child:not(.top){margin-top:calc(16px + var(--safe-t))}
 .screen.scrolled .body>.top:first-child{box-shadow:0 1.5px 0 var(--borda)}
 .body>*{flex-shrink:0}
 .bottom{flex-shrink:0;position:relative;z-index:7;padding:12px var(--pad) calc(12px + var(--safe-b));background:#fff;display:flex;flex-direction:column;gap:4px;border-top:1.5px solid transparent;transition:box-shadow .2s,border-color .2s}
@@ -77,7 +78,7 @@ select.input{appearance:none;-webkit-appearance:none;background:#fff url("data:i
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--borda);background:#fff;font-size:14px;font-weight:500}
 .chip[aria-pressed=true]{border:2px solid var(--tinta);background:var(--vd-suave);font-weight:700}
-.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--pad));padding:2px var(--pad);scrollbar-width:none}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll .chip{flex-shrink:0}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:2px var(--pad);scrollbar-width:none}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll .chip{flex-shrink:0}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:var(--r);background:#fff;font-size:15px}
 .opt[aria-pressed=true]{border:2px solid var(--tinta);background:var(--vd-suave);font-weight:700}
 .opt .t{font-weight:700;display:block}.opt .s{display:block;font-size:13px;color:var(--sec);font-weight:400;margin-top:2px}
@@ -92,7 +93,7 @@ select.input{appearance:none;-webkit-appearance:none;background:#fff url("data:i
 .row .n{font-weight:600;display:block}.row .d{display:block;font-size:12px;color:var(--sec);margin-top:1px}
 .row .v{font-weight:700;white-space:nowrap}
 .row .x{border:0;background:none;width:36px;height:36px;margin-right:-8px;color:var(--sec);font-size:20px;flex-shrink:0}
-.sect{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;font-size:15px;font-weight:700}
+.sect{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:26px;font-size:15px;font-weight:700}
 .sect .muted{font-weight:600;font-size:13px}
 .label{font-size:13px;font-weight:600;color:var(--sec)}
 .bar{height:10px;background:var(--cinza);border-radius:5px;position:relative;overflow:visible}
@@ -156,7 +157,7 @@ textarea{width:100%;border:0;outline:0;resize:none;font-size:17px;line-height:1.
 .alt.best{border:2px solid var(--vd-forte)}
 .alt .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:15px;font-weight:700;margin-bottom:6px}
 .badge-best{display:inline-block;margin-top:8px;background:var(--vd-destaque);padding:2px 8px;font-size:12px;font-weight:700}
-.tabs-m{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--pad));padding:2px var(--pad);scrollbar-width:none}.tabs-m::-webkit-scrollbar{display:none}
+.tabs-m{display:flex;gap:8px;overflow-x:auto;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:2px var(--pad);scrollbar-width:none}.tabs-m::-webkit-scrollbar{display:none}
 .tabs-m button{flex-shrink:0;min-width:58px;padding:8px 10px;border-radius:var(--r);border:1.5px solid var(--borda);background:#fff;font-size:14px;font-weight:600;line-height:1.25}
 .tabs-m button span{font-size:12px;color:var(--sec);font-weight:500}
 .tabs-m button[aria-selected=true]{border:2px solid var(--tinta);background:var(--vd-suave)}
@@ -611,7 +612,7 @@ V.inicio = () => {
   return `<div class="screen has-nav"><div class="body">
   <div class="top" style="justify-content:space-between"><div><div class="small muted">${mFull(0)}</div><div class="xb" style="font-size:24px;letter-spacing:-.4px">Oi${st.user.name?", "+esc(st.user.name):""}</div></div>
     <button class="icon-btn round" aria-label="Avisos" onclick="avisos()">${I.bell}</button></div>
-  <div class="card strong mt18">
+  <div class="card strong mt8">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="small muted">Livre neste mês</div><div class="big" style="${l<0?"color:var(--vm)":""}">${R(l)}</div></div><span class="tag" style="font-size:12px;white-space:nowrap">${P(dono(0))} já tem dono</span></div>
     <div class="mt14" style="display:flex;justify-content:space-between;font-size:13px"><span>Parcelas: <b>${P(pp)}</b> da renda</span><span class="muted">limite ${st.limit}%</span></div>
     <div class="bar mt6"><b style="width:${Math.min(pp/(L*1.6),1)*100}%;background:${pp>L?"var(--am)":"var(--vd-forte)"}"></b><span class="lim" style="left:${1/1.6*100}%"></span></div>
@@ -863,24 +864,30 @@ function confirmDecision(){
 /* 16 · Carteira */
 let filt = "Todos";
 V.carteira = () => {
-  const H = horizon(); const tp = totalRestante(), tm = totalMetas();
+  if (!["Todos","Parcelas","Dívidas","Fixos"].includes(filt)) filt = "Todos";
+  const H = horizon();
   const show = k => filt === "Todos" || filt === k;
   const parc = sortedCommit().filter(c=>c.kind==="parcela"), divs = sortedCommit().filter(c=>c.kind!=="parcela");
-  const goals = st.goals.filter(g=>!g.done);
+  const tParc = parc.reduce((a,c)=>a+c.value*c.count,0), tDiv = divs.reduce((a,c)=>a+c.value*c.count,0);
+  const fx = st.fixed.filter(f=>f.value);
   const item = c => `<a class="row" href="#/item/c/${c.id}"><span style="min-width:0"><span class="n">${esc(c.name)}${c.source==="app"?` <span class="pill g" style="padding:0 6px;font-size:11px">novo</span>`:""}</span><span class="d">${c.total?(c.total-c.count+1)+" de "+c.total+" · ":""}até ${mS(endMonth(c))} · restam ${R(c.value*c.count)}</span></span><span class="v">${R(c.value)}</span></a>`;
+  const mes = arr => R(arr.reduce((a,c)=>a+(active(c,0)?c.value:0),0));
   return `<div class="screen has-nav"><div class="body">
   <div class="top" style="justify-content:space-between"><h1>Carteira</h1><button class="icon-btn round" aria-label="Adicionar compromisso" onclick="addKind='parcela';editing=null;go('adicionar')">${I.plusS}</button></div>
-  <div class="card strong mt14">
-    <div class="small muted">Já comprometido até ${mSY(H-1)}</div><div class="big">${R(tp+tm)}</div>
-    <div class="legend mt8"><span><i style="background:var(--vd-forte)"></i>Parcelas e dívidas ${R(tp)}</span>${tm?`<span><i style="background:var(--tinta)"></i>Metas ${R(tm)}</span>`:""}</div>
+  <div class="card strong mt8">
+    <div class="small muted">Já comprometido até ${mSY(H-1)}</div><div class="big">${R(tParc+tDiv)}</div>
+    ${tParc||tDiv ? `<div class="legend mt8">${tParc?`<span><i style="background:var(--vd-forte)"></i>Parcelas ${R(tParc)}</span>`:""}${tDiv?`<span><i style="background:var(--tinta)"></i>Empréstimos e financiamentos ${R(tDiv)}</span>`:""}</div>` : ""}
     <div class="grid2 mt14"><a href="#/mes" class="btn sec" style="min-height:44px;font-size:14px">Ver por mês</a><a href="#/projecao" class="btn sec" style="min-height:44px;font-size:14px">Projeção</a></div>
   </div>
-  <div class="chips scroll mt14">${["Todos","Parcelas","Dívidas","Metas","Fixos"].map(f=>`<button class="chip" aria-pressed="${filt===f}" onclick="filt='${f}';render()">${f}</button>`).join("")}</div>
-  ${show("Metas") && goals.length ? `<div class="sect"><span>Metas</span><span class="muted">${R(metas(0))}/mês</span></div><div class="list mt8">${goals.map(g=>`<a class="row" href="#/item/g/${g.id}"><span><span class="n">${esc(g.name)}</span><span class="d">Meta · ${R(g.saved)} de ${R(g.target)} · até ${mS(g.count-1)}${g.origin?" · veio de uma avaliação":""}</span></span><span class="v">${R(g.monthly)}</span></a>`).join("")}</div>` : ""}
-  ${show("Parcelas") && parc.length ? `<div class="sect"><span>Parcelas</span><span class="muted">${R(parc.reduce((a,c)=>a+(active(c,0)?c.value:0),0))}/mês</span></div><div class="list mt8">${parc.map(item).join("")}</div>` : ""}
-  ${show("Dívidas") && divs.length ? `<div class="sect"><span>Empréstimos e financiamentos</span><span class="muted">${R(divs.reduce((a,c)=>a+(active(c,0)?c.value:0),0))}/mês</span></div><div class="list mt8">${divs.map(item).join("")}</div>` : ""}
-  ${show("Fixos") ? `<div class="sect"><span>Gastos fixos</span><span class="muted">${R(fixos())}/mês</span></div>${filt==="Fixos" ? `<div class="list mt8">${st.fixed.filter(f=>f.value).map(f=>`<div class="row"><span class="n">${esc(f.name)}</span><span class="v">${R(f.value)}</span></div>`).join("") || `<div class="row muted">Nenhum gasto fixo</div>`}</div>` : `<button class="row card mt8" style="border:1.5px solid var(--borda)" onclick="filt='Fixos';render()"><span><span class="n">Gastos fixos (${st.fixed.filter(f=>f.value).length})</span><span class="d">Moradia, contas, mercado e mais</span></span><span class="v">${R(fixos())}</span></button>`}` : ""}
-  ${!st.commitments.length && !goals.length && filt!=="Fixos" ? `<div class="empty mt14">Sua carteira está vazia. Toque em + para adicionar uma parcela, dívida ou meta.</div>` : ""}
+  <div class="chips scroll mt18">${["Todos","Parcelas","Dívidas","Fixos"].map(f=>`<button class="chip" aria-pressed="${filt===f}" onclick="filt='${f}';render()">${f}</button>`).join("")}</div>
+  ${!st.commitments.length && filt!=="Fixos" ? `<div class="empty mt18">Nenhuma parcela ou dívida por aqui. Toque em + para adicionar.</div>` : ""}
+  ${show("Parcelas") && parc.length ? `<div class="sect"><span>Parcelas</span><span class="muted">${mes(parc)}/mês</span></div><div class="list mt10">${parc.map(item).join("")}</div>` : ""}
+  ${show("Dívidas") && divs.length ? `<div class="sect"><span>Empréstimos e financiamentos</span><span class="muted">${mes(divs)}/mês</span></div><div class="list mt10">${divs.map(item).join("")}</div>` : ""}
+  ${filt==="Parcelas" && !parc.length && st.commitments.length ? `<div class="empty mt18">Nenhuma compra parcelada.</div>` : ""}
+  ${filt==="Dívidas" && !divs.length && st.commitments.length ? `<div class="empty mt18">Nenhum empréstimo ou financiamento.</div>` : ""}
+  ${show("Fixos") ? `<div class="sect"><span>Gastos fixos</span><span class="muted">${R(fixos())}/mês</span></div>${filt==="Fixos"
+     ? `<div class="list mt10">${fx.map(f=>`<div class="row"><span class="n">${esc(f.name)}</span><span class="v">${R(f.value)}</span></div>`).join("") || `<div class="row muted">Nenhum gasto fixo</div>`}</div><button class="btn sec mt14" onclick="st.step=4;go('cadastro')">Editar gastos fixos</button>`
+     : `<div class="list mt10"><button class="row" onclick="filt='Fixos';render()"><span><span class="n">${fx.length} ${fx.length===1?"gasto":"gastos"} todo mês</span><span class="d">${esc(fx.slice(0,3).map(f=>f.name.split(" (")[0].toLowerCase()).join(", "))}${fx.length>3?" e mais":""}</span></span><span class="v small">Ver ›</span></button></div>`}` : ""}
   </div>${nav("carteira")}</div>`;
 };
 
@@ -902,7 +909,7 @@ V.mes = () => {
   <div class="mt10">
     <details class="grp"><summary><i style="background:var(--tinta)"></i><span>Gastos fixos</span><b>${R(f)}</b>${I.chev}</summary><div class="in">${st.fixed.filter(x=>x.value).map(x=>`<div><span>${esc(x.name)}</span><span>${R(x.value)}</span></div>`).join("")}</div></details>
     <details class="grp" open><summary><i style="background:var(--vd-forte)"></i><span>Parcelas</span><b>${R(pa)}</b>${I.chev}</summary><div class="in">${cs.map(c=>`<div><span>${esc(c.name)} <span class="muted">· ${c.total?(c.total-c.count+1+m-c.start)+" de "+c.total:""}</span></span><span>${R(c.value)}</span></div>`).join("") || '<div class="muted">Nenhuma parcela neste mês</div>'}</div></details>
-    <details class="grp" ${gs.length?"open":""}><summary><i style="background:var(--vd-destaque)"></i><span>Metas</span><b>${R(me)}</b>${I.chev}</summary><div class="in">${gs.map(g=>`<div><span>${esc(g.name)}</span><span>${R(g.monthly)}</span></div>`).join("") || '<div class="muted">Nenhuma meta neste mês</div>'}</div></details>
+    ${gs.length ? `<details class="grp" ${gs.length?"open":""}><summary><i style="background:var(--vd-destaque)"></i><span>Metas</span><b>${R(me)}</b>${I.chev}</summary><div class="in">${gs.map(g=>`<div><span>${esc(g.name)}</span><span>${R(g.monthly)}</span></div>`).join("") || '<div class="muted">Nenhuma meta neste mês</div>'}</div></details>` : ""}
   </div>
   ${cartao ? `<div class="note mt14"><span class="ic">!</span><span>A fatura do cartão de ${mL(m)} já chega com <b>${R(cartao)}</b> só de parcelas.</span></div>` : ""}
   <div style="height:24px"></div>
@@ -937,7 +944,7 @@ V.item = (type, id) => {
   const months = isG ? range(0, Math.max(x.count,1)) : range(x.start, x.start + x.count);
   const hist = x.hist || [];
   return `<div class="screen"><div class="body">
-  ${topBar("", "carteira", {right: isG ? "" : `<button class="btn link" style="width:auto" onclick="editCommit('${x.id}')">Editar</button>`})}
+  ${topBar("", isG ? "metas" : "carteira", {right: isG ? "" : `<button class="btn link" style="width:auto" onclick="editCommit('${x.id}')">Editar</button>`})}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" class="mt6"><span class="tag" style="font-size:12px">${isG?"Meta":kindLabel(x.kind)}</span><span class="xs muted">${x.source==="banco"?"veio do banco":x.origin?"veio de uma avaliação":"adicionado no app"}</span></div>
   <h1 class="mt10">${esc(x.name)}</h1>
   <div class="muted mt6">${isG ? `${R(x.monthly)} por mês até ${mL(Math.max(0,x.count-1))} · total ${R(x.target)}` : `${R(x.value)} por mês até ${mSY(endMonth(x))}${x.via?" · "+esc(x.via):""}`}</div>
@@ -970,9 +977,9 @@ V.adicionar = () => {
   if (e) addKind = e.kind;
   const isMeta = addKind === "meta", isFix = addKind === "fixo";
   return `<div class="screen"><div class="body">
-  ${topBar(e ? "Editar compromisso" : "Novo compromisso", "carteira", {close:true})}
-  <div class="label mt10">Tipo</div>
-  <div class="chips mt8">${[["parcela","Compra parcelada"],["emprestimo","Empréstimo"],["financiamento","Financiamento"],["fixo","Gasto fixo"],["meta","Meta"]].map(([k,l])=>`<button class="chip" aria-pressed="${addKind===k}" onclick="readAdd();addKind='${k}';render()" ${e&&(k==="fixo"||k==="meta")?"disabled":""}>${l}</button>`).join("")}</div>
+  ${topBar(e ? "Editar compromisso" : isMeta ? "Nova meta" : "Novo compromisso", isMeta ? "metas" : "carteira", {close:true})}
+  ${isMeta ? "" : `<div class="label mt8">Tipo</div>
+  <div class="chips mt8">${[["parcela","Compra parcelada"],["emprestimo","Empréstimo"],["financiamento","Financiamento"],["fixo","Gasto fixo"]].map(([k,l])=>`<button class="chip" aria-pressed="${addKind===k}" onclick="readAdd();addKind='${k}';render()" ${e&&(k==="fixo"||k==="meta")?"disabled":""}>${l}</button>`).join("")}</div>`}
   <label class="field mt18">Nome<input class="input" id="nName" value="${esc(e?e.name:(addForm.name||""))}" placeholder="${isMeta?"Ex.: Viagem de férias":isFix?"Ex.: Academia":"Ex.: Empréstimo da irmã"}"></label>
   <div class="grid2 mt14">
     <label class="field">${isMeta?"Valor da meta":"Valor "+(isFix?"mensal":"da parcela")}<input class="input" id="nVal" inputmode="decimal" value="${e?"R$ "+moneyStr(e.value):addForm.val||""}" placeholder="R$ 0" oninput="maskMoney(this,true);liveAdd()"></label>
@@ -1020,7 +1027,7 @@ V.metas = () => {
   const rv = st.reserve, gs = st.goals.filter(g=>!g.done), done = st.goals.filter(g=>g.done);
   return `<div class="screen has-nav"><div class="body">
   <div class="top" style="justify-content:space-between"><h1>Metas</h1><button class="icon-btn round" aria-label="Nova meta" onclick="addKind='meta';editing=null;go('adicionar')">${I.plusS}</button></div>
-  <div class="card strong mt14">
+  <div class="card strong mt8">
     <div style="display:flex;justify-content:space-between;gap:10px"><span class="b">Reserva para imprevistos</span><span class="small">${P(Math.min(1,rv.saved/rv.target))}</span></div>
     <div class="big mt6">${R(rv.saved)} <span class="small muted" style="font-weight:500;letter-spacing:0">de ${R(rv.target)}</span></div>
     <div class="bar mt10" style="height:8px"><b style="width:${Math.min(rv.saved/rv.target,1)*100}%;background:var(--tinta)"></b></div>
@@ -1043,7 +1050,7 @@ V.perfil = () => {
   const u = st.user, i = st.income;
   return `<div class="screen has-nav"><div class="body">
   <div class="top"><h1>Perfil</h1></div>
-  <div class="card strong mt14" style="display:flex;gap:14px;align-items:center">
+  <div class="card strong mt8" style="display:flex;gap:14px;align-items:center">
     <div style="width:52px;height:52px;border-radius:50%;background:var(--vd-ilus);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0">${esc((u.name||"?").charAt(0).toUpperCase())}</div>
     <div style="min-width:0"><div class="b" style="font-size:17px">${esc(u.name||"Sem nome")}</div><div class="small muted">${esc(u.incomeType)}${u.dependents?` · ${u.dependents} dependente${u.dependents>1?"s":""}`:""}${u.email?" · "+esc(u.email):""}</div></div>
   </div>
